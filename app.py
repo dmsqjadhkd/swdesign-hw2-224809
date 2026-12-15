@@ -13,7 +13,7 @@ SEATS = [
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", version=VERSION)
+    return jsonify(status="broken", version=VERSION)
 
 @app.get("/seats")
 def seats():
