@@ -12,3 +12,9 @@ def test_seats_only_available():
     ids = [s["id"] for s in client().get("/seats").get_json()]
     assert "A2" not in ids
     assert "A1" in ids
+
+def test_floor_flag(monkeypatch):
+    monkeypatch.setenv("FEATURE_FLOOR", "true")
+    assert "floor" in client().get("/seats").get_json()[0]
+    monkeypatch.setenv("FEATURE_FLOOR", "false")
+    assert "floor" not in client().get("/seats").get_json()[0]

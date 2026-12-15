@@ -17,4 +17,13 @@ def health():
 
 @app.get("/seats")
 def seats():
-    return jsonify([{"id": s["id"]} for s in SEATS if s["available"]])
+    show_floor = os.getenv("FEATURE_FLOOR", "false").lower() == "true"
+    result = []
+    for s in SEATS:
+        if not s["available"]:
+            continue
+        item = {"id": s["id"]}
+        if show_floor:
+            item["floor"] = s["floor"]
+        result.append(item)
+    return jsonify(result)
